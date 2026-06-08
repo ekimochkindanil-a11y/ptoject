@@ -1,0 +1,5 @@
+http://project18084696.tilda.ws    
+
+запустить на другом компе сначала установить requirements(pip install requirements)
+после начала запустить один раз parser.py
+и потом запускаем корневой = app.py

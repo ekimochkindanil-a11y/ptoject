@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ exercise.Name }} - STAYA</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.8.1/font/bootstrap-icons.css">
+    
+    <style>
+        :root {
+            --primary-dark: #1a1a2e;
+            --secondary-dark: #16213e;
+            --accent-color: #ff7f50;
+            --accent-hover: #ff6b3d;
+            --text-light: #f8f9fa;
+            --card-dark: #212529;
+            --border-dark: #495057;
+        }
+        
+        body {
+            background: linear-gradient(135deg, var(--primary-dark) 0%, var(--secondary-dark) 100%);
+            min-height: 100vh;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            color: var(--text-light);
+        }
+        
+        .navbar-custom {
+            background: rgba(26, 26, 46, 0.95);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(255, 127, 80, 0.2);
+        }
+        
+        .navbar-brand {
+            color: var(--accent-color) !important;
+            font-weight: 600;
+            font-size: 1.5rem;
+        }
+        
+        .exercise-detail-card {
+            background: rgba(33, 37, 41, 0.95);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            overflow: hidden;
+            border: 1px solid var(--border-dark);
+        }
+        
+        .exercise-image {
+            width: 100%;
+            max-height: 500px;
+            object-fit: cover;
+        }
+        
+        .exercise-title {
+            color: var(--accent-color);
+            font-size: 2rem;
+            font-weight: 700;
+        }
+        
+        .exercise-description {
+            line-height: 1.8;
+            font-size: 1.1rem;
+        }
+        
+        .nav-buttons {
+            display: flex;
+            justify-content: space-between;
+            gap: 15px;
+        }
+        
+        .nav-btn {
+            background: rgba(255, 127, 80, 0.1);
+            border: 1px solid var(--accent-color);
+            color: var(--accent-color);
+            padding: 10px 20px;
+            border-radius: 8px;
+            text-decoration: none;
+            transition: all 0.3s;
+        }
+        
+        .nav-btn:hover {
+            background: var(--accent-color);
+            color: white;
+        }
+        
+        .back-btn {
+            background: rgba(255, 127, 80, 0.1);
+            border: 1px solid var(--accent-color);
+            color: var(--accent-color);
+            padding: 10px 25px;
+            border-radius: 8px;
+            text-decoration: none;
+            transition: all 0.3s;
+        }
+        
+        .back-btn:hover {
+            background: var(--accent-color);
+            color: white;
+        }
+        
+        .footer {
+            background: rgba(0, 0, 0, 0.5);
+            border-top: 1px solid var(--border-dark);
+            margin-top: 60px;
+        }
+
+        .exercise-image {
+        width: 100%;
+        max-height: 500px;
+        object-fit: contain;  /* Меняем с cover на contain */
+        background-color: #2a2a2a;
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg navbar-custom fixed-top">
+        <div class="container">
+            <a class="navbar-brand" href="/">STAYA</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link" href="/#home">Главная</a></li>
+                    <li class="nav-item"><a class="nav-link" href="/#exercises">Упражнения</a></li>
+                    <li class="nav-item"><a class="nav-link" href="/#registration">Регистрация</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container mt-5 pt-5">
+        <div class="row mb-4">
+            <div class="col-12">
+                <a href="/#exercises" class="back-btn">
+                    <i class="bi bi-arrow-left me-2"></i>Вернуться к категориям
+                </a>
+            </div>
+        </div>
+        
+        <div class="row justify-content-center">
+            <div class="col-lg-10">
+                <div class="exercise-detail-card">
+                    <img src="{{ exercise.Image_URL }}" class="exercise-image" alt="{{ exercise.Name }}"
+                         onerror="this.src='https://via.placeholder.com/800x500?text=No+Image'">
+                    
+                    <div class="p-4 p-md-5">
+                        <h1 class="exercise-title mb-4">{{ exercise.Name }}</h1>
+                        
+                        <div class="exercise-description mb-5">
+                            {{ exercise.Description }}
+                        </div>
+                        
+                        <div class="nav-buttons">
+                            {% if exercise_id > 0 %}
+                            <a href="/exercise/{{ exercise_id - 1 }}" class="nav-btn">
+                                <i class="bi bi-chevron-left"></i> Предыдущее
+                            </a>
+                            {% else %}
+                            <span></span>
+                            {% endif %}
+                            
+                            {% if exercise_id < exercises|length - 1 %}
+                            <a href="/exercise/{{ exercise_id + 1 }}" class="nav-btn">
+                                Следующее <i class="bi bi-chevron-right"></i>
+                            </a>
+                            {% endif %}
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer class="footer py-4">
+        <div class="container text-center">
+            <p class="mb-0 text-muted">&copy; 2026 STAYA. Все права защищены.</p>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
